@@ -29,8 +29,10 @@ h1{font:800 clamp(38px,9vw,52px)/1.02 "Inter Tight",Inter,sans-serif;letter-spac
 .card p.lead{margin:0 0 22px;color:var(--soft);font-size:15px}
 .f{margin-bottom:18px}
 label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-input{width:100%;font:16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
-input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+input,select{width:100%;font:16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+select option{color:#1C1A17}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
 input[aria-invalid=true]{border-color:var(--err)}
 .hint{font-size:13px;color:var(--soft);margin-top:5px}
 .e{font-size:13px;color:var(--err);margin-top:5px;min-height:0}
@@ -82,6 +84,18 @@ input[aria-invalid=true]{border-color:var(--err)}
       <input id="zap" name="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(51) 90000-0000" maxlength="15" aria-describedby="zap-h zap-e">
       <div class="hint" id="zap-h">Com DDD. É para este número que vai o link da portaria.</div>
       <div class="e" id="zap-e"></div>
+    </div>
+    <div class="f">
+      <label for="acomp">Quantos acompanhantes?</label>
+      <select id="acomp" name="acomp" aria-describedby="acomp-h">
+        <option value="0">Nenhum, vou sozinho(a)</option>
+        <option value="1">1 acompanhante</option>
+        <option value="2">2 acompanhantes</option>
+        <option value="3">3 acompanhantes</option>
+        <option value="4">4 acompanhantes</option>
+        <option value="5">5 ou mais</option>
+      </select>
+      <div class="hint" id="acomp-h">Cada acompanhante também precisa confirmar aqui com nome e CPF para entrar na lista da portaria.</div>
     </div>
 
     <button class="btn" id="send" type="submit">
@@ -144,13 +158,15 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiF
     const text = 'Confirmo presença no aniversário do André (15/12, Condomínio Mirá).\n\n' +
       'Nome: ' + nome.value.trim().replace(/\s+/g, ' ') + '\n' +
       'CPF: ' + maskCpf(cpf.value) + '\n' +
-      'WhatsApp: ' + maskZap(zap.value);
+      'WhatsApp: ' + maskZap(zap.value) + '\n' +
+      'Acompanhantes: ' + $('acomp').options[$('acomp').selectedIndex].text;
     send.dataset.wa = 'https://wa.me/5551993931030?text=' + encodeURIComponent(text);
   };
 
   cpf.addEventListener('input', () => { cpf.value = maskCpf(cpf.value); buildLink(); });
   zap.addEventListener('input', () => { zap.value = maskZap(zap.value); buildLink(); });
   nome.addEventListener('input', buildLink);
+  $('acomp').addEventListener('change', buildLink);
   for (const [el, ok, msg] of checks) el.addEventListener('blur', () => { if (el.value) show(el, ok(), msg); });
 
   const zapBtn = $('zapBtn'), sendTxt = $('sendTxt');
@@ -165,7 +181,8 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiF
     const body = new URLSearchParams({
       nome: nome.value.trim().replace(/\s+/g, ' '),
       cpf: maskCpf(cpf.value),
-      whatsapp: maskZap(zap.value)
+      whatsapp: maskZap(zap.value),
+      acompanhantes: $('acomp').value
     });
     try {
       if (!SCRIPT_URL.startsWith('https://script.google.com/')) throw new Error('config');
