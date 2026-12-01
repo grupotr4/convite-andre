@@ -34,6 +34,8 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 select option{color:#1C1A17}
 input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
 input[aria-invalid=true]{border-color:var(--err)}
+.guest{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.guest h3{font:600 16px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 12px}
 .hint{font-size:13px;color:var(--soft);margin-top:5px}
 .e{font-size:13px;color:var(--err);margin-top:5px;min-height:0}
 .e:empty{display:none}
@@ -93,10 +95,11 @@ input[aria-invalid=true]{border-color:var(--err)}
         <option value="2">2 acompanhantes</option>
         <option value="3">3 acompanhantes</option>
         <option value="4">4 acompanhantes</option>
-        <option value="5">5 ou mais</option>
+        <option value="5">5 acompanhantes</option>
       </select>
-      <div class="hint" id="acomp-h">Cada acompanhante também precisa confirmar aqui com nome e CPF para entrar na lista da portaria.</div>
+      <div class="hint" id="acomp-h">Informe o nome completo e o CPF de cada um para a lista da portaria.</div>
     </div>
+    <div id="guests"></div>
 
     <button class="btn" id="send" type="submit">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
@@ -109,7 +112,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 
   <div class="park">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
-    Estacionamento gratuito no local. Cada convidado confirma com os próprios dados.
+    Estacionamento gratuito no local.
   </div>
 </main>
 <script>
@@ -143,6 +146,36 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiF
     return true;
   };
 
+  const guestsBox = $('guests');
+  let guests = [];
+  const renderGuests = () => {
+    const n = +$('acomp').value;
+    while (guests.length > n) { guests.pop().box.remove(); }
+    while (guests.length < n) {
+      const i = guests.length + 1;
+      const box = document.createElement('div'); box.className = 'guest';
+      const h = document.createElement('h3'); h.textContent = 'Acompanhante ' + i; box.appendChild(h);
+      const mk = (id, label, ph, extra) => {
+        const f = document.createElement('div'); f.className = 'f';
+        const l = document.createElement('label'); l.htmlFor = id; l.textContent = label;
+        const inp = document.createElement('input'); inp.id = id; inp.placeholder = ph; inp.setAttribute('aria-describedby', id + '-e');
+        Object.assign(inp, extra || {});
+        const e = document.createElement('div'); e.className = 'e'; e.id = id + '-e';
+        f.append(l, inp, e); box.appendChild(f); return inp;
+      };
+      const gn = mk('g' + i + 'n', 'Nome completo', 'Como está no documento', { autocomplete: 'off' });
+      const gc = mk('g' + i + 'c', 'CPF', '000.000.000-00', { inputMode: 'numeric', maxLength: 14, autocomplete: 'off' });
+      gc.addEventListener('input', () => { gc.value = maskCpf(gc.value); });
+      const nameOk = () => gn.value.trim().split(/\s+/).filter(Boolean).length >= 2;
+      const cpfGOk = () => cpfOk(gc.value) && digits(gc.value) !== digits(cpf.value) && !guests.some(g => g.cpf !== gc && digits(g.cpf.value) === digits(gc.value));
+      gn.addEventListener('blur', () => { if (gn.value) show(gn, nameOk(), 'Escreva nome e sobrenome, como no documento.'); });
+      gc.addEventListener('blur', () => { if (gc.value) show(gc, cpfGOk(), 'CPF inválido ou repetido. Confira os 11 números.'); });
+      guestsBox.appendChild(box);
+      guests.push({ box, nome: gn, cpf: gc, checks: [[gn, nameOk, 'Escreva nome e sobrenome, como no documento.'], [gc, cpfGOk, 'CPF inválido ou repetido. Confira os 11 números.']] });
+    }
+  };
+  $('acomp').addEventListener('change', renderGuests);
+
   const checks = [
     [nome, () => nome.value.trim().split(/\s+/).filter(Boolean).length >= 2, 'Escreva nome e sobrenome, como no documento.'],
     [cpf, () => cpfOk(cpf.value), 'CPF inválido. Confira os 11 números.'],
@@ -159,14 +192,14 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiF
       'Nome: ' + nome.value.trim().replace(/\s+/g, ' ') + '\n' +
       'CPF: ' + maskCpf(cpf.value) + '\n' +
       'WhatsApp: ' + maskZap(zap.value) + '\n' +
-      'Acompanhantes: ' + $('acomp').options[$('acomp').selectedIndex].text;
+      'Acompanhantes: ' + $('acomp').options[$('acomp').selectedIndex].text +
+      guests.map((g, k) => '\n' + (k + 1) + '. ' + g.nome.value.trim() + ' (CPF ' + maskCpf(g.cpf.value) + ')').join('');
     send.dataset.wa = 'https://wa.me/5551993931030?text=' + encodeURIComponent(text);
   };
 
   cpf.addEventListener('input', () => { cpf.value = maskCpf(cpf.value); buildLink(); });
   zap.addEventListener('input', () => { zap.value = maskZap(zap.value); buildLink(); });
   nome.addEventListener('input', buildLink);
-  $('acomp').addEventListener('change', buildLink);
   for (const [el, ok, msg] of checks) el.addEventListener('blur', () => { if (el.value) show(el, ok(), msg); });
 
   const zapBtn = $('zapBtn'), sendTxt = $('sendTxt');
@@ -175,7 +208,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiF
     e.preventDefault();
     if (busy) return;
     let first = null;
-    for (const [el, ok, msg] of checks) { const good = ok(); show(el, good, msg); if (!good && !first) first = el; }
+    for (const [el, ok, msg] of checks.concat(...guests.map(g => g.checks))) { const good = ok(); show(el, good, msg); if (!good && !first) first = el; }
     if (first) { first.focus(); done.classList.remove('on'); return; }
     busy = true; send.disabled = true; sendTxt.textContent = 'Enviando…';
     const body = new URLSearchParams({
@@ -184,12 +217,14 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiF
       whatsapp: maskZap(zap.value),
       acompanhantes: $('acomp').value
     });
+    guests.forEach((g, k) => { body.append('a' + (k + 1) + '_nome', g.nome.value.trim().replace(/\s+/g, ' ')); body.append('a' + (k + 1) + '_cpf', maskCpf(g.cpf.value)); });
     try {
       if (!SCRIPT_URL.startsWith('https://script.google.com/')) throw new Error('config');
       await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body });
       buildLink();
       done.classList.remove('err');
-      done.textContent = 'Presença confirmada! Você vai receber o link de acesso da portaria no WhatsApp ' + maskZap(zap.value) + '.';
+      const total = guests.length;
+      done.textContent = 'Presença confirmada' + (total ? ' para você e ' + total + (total > 1 ? ' acompanhantes' : ' acompanhante') : '') + '! Você vai receber o link de acesso da portaria no WhatsApp ' + maskZap(zap.value) + '.';
       done.classList.add('on');
       zapBtn.href = send.dataset.wa;
       zapBtn.hidden = false;
