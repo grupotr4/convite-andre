@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmação — Aniversário do André</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: warm, relaxed, but precise — portaria needs exact data
+   IDEA: the invitation's guest card, a ticket you fill once
+   PICTURE: the form itself, one calm column under the event header
+   COLOUR and TYPE: sand ground, charcoal ink, ember accent; Inter Tight + Inter
+   LAYOUT: header with date/place, form card, small privacy note */
+:root{color-scheme:light dark;--bg:light-dark(#F4EFE6,#17140F);--card:light-dark(#FFFFFF,#221E18);--ink:light-dark(#1C1A17,#F4EFE6);--soft:light-dark(#5F584E,#B9B0A3);--line:light-dark(#D9D0C2,#3A342C);--acc:light-dark(#A84A16,#E9864C);--accInk:light-dark(#FFFFFF,#17140F);--err:light-dark(#B3261E,#FF8A80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(28px,6vw,56px) 20px 48px}
+.tag{display:flex;align-items:center;gap:10px;color:var(--acc);font-weight:600;font-size:15px}
+.tag svg{flex:none}
+h1{font:800 clamp(38px,9vw,52px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:14px 0 18px;text-wrap:balance}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:28px}
+.meta b{display:block;font:600 19px/1.25 "Inter Tight",Inter,sans-serif}
+.meta span{color:var(--soft);font-size:15px}
+.map{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-12px 0 24px;color:var(--acc);font-weight:600;text-decoration:none}
+.map:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,28px)}
+.card h2{font:600 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+.card p.lead{margin:0 0 22px;color:var(--soft);font-size:15px}
+.f{margin-bottom:18px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input{width:100%;font:16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+input[aria-invalid=true]{border-color:var(--err)}
+.hint{font-size:13px;color:var(--soft);margin-top:5px}
+.e{font-size:13px;color:var(--err);margin-top:5px;min-height:0}
+.e:empty{display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;background:var(--acc);color:var(--accInk);font:600 17px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;margin-top:6px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.done.err{background:color-mix(in srgb,var(--err) 12%,transparent)}
+#zapBtn{margin:14px 0 0}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:13px;color:var(--soft);margin:16px 0 0}
+.done{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:15px}
+.done.on{display:block}
+.park{display:flex;gap:10px;align-items:center;margin-top:22px;color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .12s}.btn:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h22v26a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V14z"/><path d="M32 19h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 14c0-4 3-7 7-7 1.5-2 3.5-3 6-3 4 0 7 3 7 6 1.3 0 2 .8 2 2v2"/><path d="M16 22v14M21 22v14M26 22v14"/></svg>
+    Churrasco &amp; chopp
+  </div>
+  <h1>Aniversário do André</h1>
+  <div class="meta">
+    <div><b>Terça, 15/12</b><span>das 19h às 2h</span></div>
+    <div><b>Condomínio Mirá</b><span>Estr. Vânius Abílio dos Santos, 501 · Santa Cruz, Gravataí – RS</span></div>
+  </div>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mir%C3%A1+Condom%C3%ADnio+Clube+Gravata%C3%AD&amp;query_place_id=ChIJ28IlErMLGZURsePx2uSi-2I" target="_blank" rel="noopener">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Abrir no Google Maps
+  </a>
+
+  <form class="card" id="form" novalidate>
+    <h2>Confirme sua presença</h2>
+    <p class="lead">Até 05/12. Seus dados vão para o cadastro na portaria, e o link de acesso chega no seu WhatsApp.</p>
+
+    <div class="f">
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" autocomplete="name" placeholder="Como está no documento" aria-describedby="nome-e">
+      <div class="e" id="nome-e"></div>
+    </div>
+    <div class="f">
+      <label for="cpf">CPF</label>
+      <input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" aria-describedby="cpf-e">
+      <div class="e" id="cpf-e"></div>
+    </div>
+    <div class="f">
+      <label for="zap">WhatsApp</label>
+      <input id="zap" name="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(51) 90000-0000" maxlength="15" aria-describedby="zap-h zap-e">
+      <div class="hint" id="zap-h">Com DDD. É para este número que vai o link da portaria.</div>
+      <div class="e" id="zap-e"></div>
+    </div>
+
+    <button class="btn" id="send" type="submit">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      <span id="sendTxt">Confirmar presença</span>
+    </button>
+    <div class="done" id="done" role="status"></div>
+    <a class="map" id="zapBtn" hidden href="https://wa.me/5551993931030" target="_blank" rel="noopener">Avisar o André no WhatsApp (opcional)</a>
+    <p class="note">Seus dados são usados apenas para o cadastro na portaria do condomínio.</p>
+  </form>
+
+  <div class="park">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+    Estacionamento gratuito no local. Cada convidado confirma com os próprios dados.
+  </div>
+</main>
+<script>
+// Cole aqui a URL do App da Web do Google Apps Script (termina em /exec)
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG0QtpkMEOeFZc3QYiFXP1NRZyKy_sZeLRRorQQTJ3aDYG-2D1UlHe0--3409F5_qVoA/exec';
+{
+  const $ = id => document.getElementById(id);
+  const nome = $('nome'), cpf = $('cpf'), zap = $('zap'), send = $('send'), done = $('done');
+  const digits = v => v.replace(/\D/g, '');
+
+  const maskCpf = v => {
+    const d = digits(v).slice(0, 11);
+    return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+  };
+  const maskZap = v => {
+    const d = digits(v).slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  };
+  const cpfOk = v => {
+    const d = digits(v);
+    if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+    for (const n of [9, 10]) {
+      let s = 0;
+      for (let i = 0; i < n; i++) s += +d[i] * (n + 1 - i);
+      const r = (s * 10) % 11 % 10;
+      if (r !== +d[n]) return false;
+    }
+    return true;
+  };
+
+  const checks = [
+    [nome, () => nome.value.trim().split(/\s+/).filter(Boolean).length >= 2, 'Escreva nome e sobrenome, como no documento.'],
+    [cpf, () => cpfOk(cpf.value), 'CPF inválido. Confira os 11 números.'],
+    [zap, () => { const n = digits(zap.value).length; return n === 10 || n === 11; }, 'Informe o WhatsApp com DDD.']
+  ];
+
+  const show = (el, ok, msg) => {
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    $(el.id + '-e').textContent = ok ? '' : msg;
+  };
+
+  const buildLink = () => {
+    const text = 'Confirmo presença no aniversário do André (15/12, Condomínio Mirá).\n\n' +
+      'Nome: ' + nome.value.trim().replace(/\s+/g, ' ') + '\n' +
+      'CPF: ' + maskCpf(cpf.value) + '\n' +
+      'WhatsApp: ' + maskZap(zap.value);
+    send.dataset.wa = 'https://wa.me/5551993931030?text=' + encodeURIComponent(text);
+  };
+
+  cpf.addEventListener('input', () => { cpf.value = maskCpf(cpf.value); buildLink(); });
+  zap.addEventListener('input', () => { zap.value = maskZap(zap.value); buildLink(); });
+  nome.addEventListener('input', buildLink);
+  for (const [el, ok, msg] of checks) el.addEventListener('blur', () => { if (el.value) show(el, ok(), msg); });
+
+  const zapBtn = $('zapBtn'), sendTxt = $('sendTxt');
+  let busy = false;
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy) return;
+    let first = null;
+    for (const [el, ok, msg] of checks) { const good = ok(); show(el, good, msg); if (!good && !first) first = el; }
+    if (first) { first.focus(); done.classList.remove('on'); return; }
+    busy = true; send.disabled = true; sendTxt.textContent = 'Enviando…';
+    const body = new URLSearchParams({
+      nome: nome.value.trim().replace(/\s+/g, ' '),
+      cpf: maskCpf(cpf.value),
+      whatsapp: maskZap(zap.value)
+    });
+    try {
+      if (!SCRIPT_URL.startsWith('https://script.google.com/')) throw new Error('config');
+      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body });
+      buildLink();
+      done.classList.remove('err');
+      done.textContent = 'Presença confirmada! Você vai receber o link de acesso da portaria no WhatsApp ' + maskZap(zap.value) + '.';
+      done.classList.add('on');
+      zapBtn.href = send.dataset.wa;
+      zapBtn.hidden = false;
+      sendTxt.textContent = 'Confirmado ✓';
+    } catch (err) {
+      done.classList.add('err', 'on');
+      done.textContent = 'Não conseguimos registrar agora. Tente de novo em instantes ou chame o André no WhatsApp (51) 99393-1030.';
+      send.disabled = false; sendTxt.textContent = 'Tentar de novo'; busy = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
